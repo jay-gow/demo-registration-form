@@ -41,3 +41,7 @@ npx --yes serve .
 ## Stack
 
 HTML + CSS + vanilla JavaScript (no build step).
+
+## Automation repo
+
+Companion tests: https://github.com/jay-gow/demo-registration-form-automation
