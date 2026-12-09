@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Registration Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">AutoCase practice app</p>
+        <h1>Demo Registration Form</h1>
+        <p class="lede">
+          A small form with stable locators for automation practice (Selenium / Playwright /
+          AutoCase).
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="form-title">
+        <div class="card-head">
+          <h2 id="form-title">Create an account</h2>
+          <p>All required fields must be valid before submit succeeds.</p>
+        </div>
+
+        <div id="form-alert" class="alert" role="alert" hidden></div>
+
+        <form id="registration-form" novalidate data-testid="registration-form">
+          <div class="grid">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input
+                id="firstName"
+                name="firstName"
+                type="text"
+                autocomplete="given-name"
+                data-testid="first-name"
+                placeholder="Ada"
+                required
+              />
+              <span class="error" id="firstName-error" data-testid="first-name-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input
+                id="lastName"
+                name="lastName"
+                type="text"
+                autocomplete="family-name"
+                data-testid="last-name"
+                placeholder="Lovelace"
+                required
+              />
+              <span class="error" id="lastName-error" data-testid="last-name-error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              data-testid="email"
+              placeholder="ada@example.com"
+              required
+            />
+            <span class="error" id="email-error" data-testid="email-error"></span>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label for="phone">Phone (10 digits)</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                data-testid="phone"
+                placeholder="9876543210"
+                maxlength="10"
+                required
+              />
+              <span class="error" id="phone-error" data-testid="phone-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <select id="country" name="country" data-testid="country" required>
+                <option value="">Select country</option>
+                <option value="IN">India</option>
+                <option value="US">United States</option>
+                <option value="UK">United Kingdom</option>
+                <option value="SG">Singapore</option>
+              </select>
+              <span class="error" id="country-error" data-testid="country-error"></span>
+            </div>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>Gender</legend>
+            <div class="radio-row">
+              <label class="choice">
+                <input type="radio" name="gender" value="female" data-testid="gender-female" />
+                Female
+              </label>
+              <label class="choice">
+                <input type="radio" name="gender" value="male" data-testid="gender-male" />
+                Male
+              </label>
+              <label class="choice">
+                <input type="radio" name="gender" value="other" data-testid="gender-other" />
+                Other
+              </label>
+            </div>
+            <span class="error" id="gender-error" data-testid="gender-error"></span>
+          </fieldset>
+
+          <div class="field">
+            <label for="about">About you</label>
+            <textarea
+              id="about"
+              name="about"
+              rows="4"
+              data-testid="about"
+              placeholder="Short bio (optional)"
+            ></textarea>
+          </div>
+
+          <label class="choice terms">
+            <input id="terms" name="terms" type="checkbox" data-testid="terms" required />
+            I agree to the demo terms
+          </label>
+          <span class="error" id="terms-error" data-testid="terms-error"></span>
+
+          <div class="actions">
+            <button type="button" id="clearBtn" class="btn secondary" data-testid="clear-btn">
+              Clear
+            </button>
+            <button type="submit" id="submitBtn" class="btn primary" data-testid="submit-btn">
+              Register
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Open locally with <code>npx serve .</code> or open <code>index.html</code> in a browser.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

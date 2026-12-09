@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration successful</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page narrow">
+      <section class="card success-card" data-testid="success-panel">
+        <p class="eyebrow">Success</p>
+        <h1 id="success-title" data-testid="success-title">Registration complete</h1>
+        <p id="success-message" data-testid="success-message">
+          Your demo account details were accepted.
+        </p>
+        <dl id="summary" class="summary" data-testid="success-summary"></dl>
+        <a class="btn primary" href="index.html" data-testid="back-home">Back to form</a>
+      </section>
+    </main>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const summary = document.getElementById('summary');
+        const fields = [
+          ['firstName', 'First name'],
+          ['lastName', 'Last name'],
+          ['email', 'Email'],
+          ['phone', 'Phone'],
+          ['country', 'Country'],
+          ['gender', 'Gender'],
+        ];
+        const frag = document.createDocumentFragment();
+        fields.forEach(([key, label]) => {
+          const value = params.get(key);
+          if (!value) return;
+          const dt = document.createElement('dt');
+          dt.textContent = label;
+          const dd = document.createElement('dd');
+          dd.textContent = value;
+          dd.setAttribute('data-testid', 'summary-' + key);
+          frag.appendChild(dt);
+          frag.appendChild(dd);
+        });
+        summary.appendChild(frag);
+        if (params.get('email')) {
+          document.getElementById('success-message').textContent =
+            'Welcome, ' + (params.get('firstName') || 'user') + '! Account created for ' + params.get('email');
+        }
+      })();
+    </script>
+  </body>
+</html>
